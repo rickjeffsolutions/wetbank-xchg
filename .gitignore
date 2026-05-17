@@ -1,0 +1,113 @@
+# wetbank-xchg .gitignore
+# started with the standard node template and then went feral
+# -- Nils, sometime in march
+
+# --- dependencies ---
+node_modules/
+.pnp
+.pnp.js
+vendor/
+.bundle/
+
+# --- build output ---
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+*.min.js
+*.min.css
+# TODO: check with Fatima if we're supposed to keep the compiled credit-curve binaries in the repo
+# she said yes, I think, but also she says a lot of things
+binaries/
+*.wasm
+
+# --- environment / secrets ---
+.env
+.env.local
+.env.*.local
+.env.production
+config/local.yml
+config/secrets.yml
+# per JIRA-5541: all swamp credit API credentials must stay out of vcs. yeah well.
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# 不要 commit de logs otra vez por favor (yes this is three languages, no I don't care)
+lerna-debug.log*
+
+# --- runtime / cache ---
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+.turbo/
+.swc/
+
+# --- testing ---
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+# keep the fixtures but not the snapshots, ask Dmitri if confused
+__snapshots__/
+
+# --- OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+# why do windows people even exist
+
+# --- editors ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.history/
+
+# --- local dev ---
+.local/
+docker-compose.override.yml
+# mijn lokale compose file heeft echte credentials erin, nooit pushen
+docker-compose.local.yml
+*.local.json
+
+# --- database dumps / data ---
+*.sql
+*.sqlite
+*.db
+data/raw/
+data/exports/
+# the wetlands geodata shapefiles are 4gb, do not commit, see CR-2291
+*.shp
+*.dbf
+*.shx
+*.geojson.bak
+
+# --- misc ---
+*.bak
+*.tmp
+*.temp
+todo_nils_personal.txt
+NOTES_DO_NOT_COMMIT.md
+scratch/
+# waarom staat dit er nog in. waarom.
+old/
